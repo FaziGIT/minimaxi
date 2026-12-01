@@ -8,6 +8,7 @@ use App\Entity\Review;
 use App\Form\ReviewType;
 use App\Repository\ProductRepository;
 use App\Repository\ReviewRepository;
+use App\Service\ProductImageUrlResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -18,11 +19,13 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ProductController extends AbstractController
 {
     #[Route(name: 'app_product_index', methods: ['GET'])]
-    public function index(ProductRepository $productRepository): Response
+    public function index(ProductRepository $productRepository, ProductImageUrlResolver $productImageUrlResolver): Response
     {
         $products = $productRepository->findAllOptimized();
 
-        $productsArray = array_map(function ($product) {
+        $productsArray = array_map(function ($product) use ($productImageUrlResolver) {
+            $firstImage = $product->getImageProducts()->first();
+
             return [
                 'id' => $product->getId(),
                 'name' => $product->getName(),
@@ -31,7 +34,8 @@ final class ProductController extends AbstractController
                 'stockQuantity' => $product->getStockQuantity(),
                 'createdAt' => $product->getCreatedAt()->format('Y-m-d H:i:s'),
                 'category' => $product->getCategory()->getName(),
-                'size' => $product->getSize()?->value
+                'size' => $product->getSize()?->value,
+                'image' => $productImageUrlResolver->resolve($firstImage ? $firstImage->getUrl() : null),
             ];
         }, $products);
 

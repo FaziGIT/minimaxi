@@ -20,9 +20,9 @@
 
                 {% for product in products %}
                     <div class="bg-white p-4 rounded-lg shadow-md hover:shadow-xl transition duration-300" {{ vue_component('ProductComponent', {
-                        'products': product.name,
+                        'name': product.name,
                         'price': product.price,
-                        'image': product.imageProducts is not null ? asset('img/products/' ~ product.imageProducts) : asset('img/imageNotFound.png'),
+                        'image': product_image(product.imageProducts),
                         'wishlist': false,
                         'path': path('app_product_show', { 'id': product.id }),
                         'isHome': true,
@@ -52,9 +52,9 @@
 
                 {% for topProduct in topProducts %}
                     <div class="bg-white p-4 rounded-lg shadow-md hover:shadow-xl transition duration-300" {{ vue_component('ProductComponent', {
-                        'products': topProduct.name,
+                        'name': topProduct.name,
                         'price': topProduct.price,
-                        'image': topProduct.firstImage is not null ? asset('img/products/' ~ topProduct.firstImage) : asset('img/imageNotFound.png'),
+                        'image': product_image(topProduct.firstImage),
                         'wishlist': false,
                         'path': path('app_product_show', { 'id': topProduct.id }),
                         'isHome': true,

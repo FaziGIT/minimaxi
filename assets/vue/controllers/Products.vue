@@ -14,7 +14,7 @@
             :key="product.id" 
             :name="product.name" 
             :price="product.price" 
-            image="" 
+            :image="product.image"
             :wishlist="false"
             :path="`${props.productPath.replace('ID_PLACEHOLDER',`${product.id}`)}`"
             :isHome="false"

@@ -7,7 +7,7 @@
             'error': 'bg-red-100 border-l-4 border-red-500 text-red-700'
         } %}
 
-        <div class="flash-message {{ colors[label] }} p-4 mt-2 relative flex justify-between items-center">
+        <div class="flash-message {{ colors[label] ?? colors.error }} p-4 mt-2 relative flex justify-between items-center">
             <p class="flex-1">{{ message }}</p>
             <button class="text-xl font-bold px-2 hover:opacity-75" onclick="this.parentElement.remove();">
                 &times;

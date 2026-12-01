@@ -55,8 +55,9 @@ class ProductRepository extends ServiceEntityRepository
     public function findAllOptimized(): array
     {
         return $this->createQueryBuilder('p')
-            ->select('p', 'c')
+            ->select('p', 'c', 'img')
             ->leftJoin('p.category', 'c')
+            ->leftJoin('p.imageProducts', 'img')
             ->getQuery()
             ->getResult();
     }

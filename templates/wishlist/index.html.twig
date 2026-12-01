@@ -3,6 +3,8 @@
 {% block title %}Ma Wishlist{% endblock %}
 
 {% block body %}
+    {% include 'message/message_flash.html.twig' %}
+
     <div class="container mx-auto my-10 px-10">
         <h1 class="text-3xl font-bold mb-6 mt-6 py-12 text-center">Ma liste de souhaits</h1>
 
@@ -10,9 +12,9 @@
             {% if products|length > 0 %}
                 {% for product in products %}
                     <div class="bg-white p-4 rounded-lg shadow-md hover:shadow-xl transition duration-300" {{ vue_component('ProductComponent', { 
-                        'products': product.name, 
+                        'name': product.name, 
                         'price': product.price, 
-                        'image': product.image, 
+                        'image': product_image(product.image), 
                         'wishlist': true, 
                         'path': path('app_product_show', { 'id': product.id }),
                         'isHome': true,
