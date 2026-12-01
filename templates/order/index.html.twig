@@ -39,7 +39,7 @@
                                     <div class="space-y-4 md:flex md:items-center md:justify-between md:gap-6 md:space-y-0">
                                         <a href="#" class="w-20 shrink-0 md:order-1">
                                             <img class="h-20 w-20 object-cover"
-                                                 src="{{ firstImage and firstImage.url is not empty ? asset('/img/products/' ~ firstImage.url) : asset('img/imageNotFound.png') }}"
+                                                 src="{{ product_image(firstImage ? firstImage.url : null) }}"
                                                  alt="imac image"/>
 
                                         </a>
