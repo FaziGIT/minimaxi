@@ -143,7 +143,7 @@
                             {% if app.user and app.user.id == review.client.id %}
 
                                 <button id="dropdownComment3Button" data-dropdown-toggle="dropdownComment3"
-                                        class="inline-flex items-center p-2 text-sm font-medium text-center text-gray-500 rounded-lg hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-50"
+                                        class="inline-flex items-center p-2 text-sm font-medium text-center text-gray-500 rounded-lg hover:bg-gray-100 focus:ring-4 focus:outline-hidden focus:ring-gray-50"
                                         type="button">
                                     {{ include('review/_delete_form.html.twig') }}
                                 </button>

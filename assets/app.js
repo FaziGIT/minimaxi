@@ -10,4 +10,4 @@ import './bootstrap.js';
 // any CSS you import will output into a single css file (app.css in this case)
 import './styles/app.css';
 
-registerVueControllerComponents(require.context('./vue/controllers', true, /\.vue$/));
+registerVueControllerComponents(import.meta.webpackContext('./vue/controllers', { recursive: true, regExp: /\.vue$/ }));

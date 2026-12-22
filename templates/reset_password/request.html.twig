@@ -18,7 +18,7 @@
                 {{ form_label(requestForm.email, 'Adresse email *', {'label_attr': {'class': 'block text-sm font-medium text-gray-700'}}) }}
                 {{ form_widget(requestForm.email, {
                     'attr': {
-                        'class': 'mt-1 block w-full border border-gray-300 rounded-xl shadow-sm p-2 focus:ring-green-500 focus:border-green-500'
+                        'class': 'mt-1 block w-full border border-gray-300 rounded-xl shadow-xs p-2 focus:ring-green-500 focus:border-green-500'
                     }
                 }) }}
             </div>
@@ -30,7 +30,7 @@
             </div>
 
             <button type="submit"
-                    class="w-full bg-green-600 text-white font-medium py-2 rounded-md shadow-sm hover:bg-green-700">
+                    class="w-full bg-green-600 text-white font-medium py-2 rounded-md shadow-xs hover:bg-green-700">
                 Envoyer l'email de réinitialisation
             </button>
             {{ form_end(requestForm) }}

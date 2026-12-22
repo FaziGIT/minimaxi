@@ -1,9 +1,9 @@
 {{ form_start(form, {'attr': {'class': 'space-y-4'}}) }}
 
 <div class="relative z-0 w-full mb-5 group">
-    {{ form_widget(form.name, {'attr': {'class': 'peer block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600'}}) }}
+    {{ form_widget(form.name, {'attr': {'class': 'peer block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-hidden focus:ring-0 focus:border-blue-600'}}) }}
     <label for="{{ form.name.vars.id }}"
-           class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Nom
+           class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-left peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Nom
         du produit</label>
 
     {% if form_errors(form.name) %}
@@ -14,9 +14,9 @@
 </div>
 
 <div class="relative z-0 w-full mb-5 group">
-    {{ form_widget(form.description, {'attr': {'class': 'peer block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600'}}) }}
+    {{ form_widget(form.description, {'attr': {'class': 'peer block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-hidden focus:ring-0 focus:border-blue-600'}}) }}
     <label for="{{ form.description.vars.id }}"
-           class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Description</label>
+           class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-left peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Description</label>
 
     {% if form_errors(form.description) %}
         <div class="text-red-500 text-xs italic">
@@ -26,9 +26,9 @@
 </div>
 
 <div class="relative z-0 w-full mb-5 group">
-    {{ form_widget(form.price, {'attr': {'class': 'peer block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600'}}) }}
+    {{ form_widget(form.price, {'attr': {'class': 'peer block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-hidden focus:ring-0 focus:border-blue-600'}}) }}
     <label for="{{ form.price.vars.id }}"
-           class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Prix
+           class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-left peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Prix
         (€)</label>
 
     {% if form_errors(form.price) %}
@@ -39,9 +39,9 @@
 </div>
 
 <div class="relative z-0 w-full mb-5 group">
-    {{ form_widget(form.stockQuantity, {'attr': {'class': 'peer block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-blue-600'}}) }}
+    {{ form_widget(form.stockQuantity, {'attr': {'class': 'peer block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-hidden focus:ring-0 focus:border-blue-600'}}) }}
     <label for="{{ form.stockQuantity.vars.id }}"
-           class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Quantité
+           class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-left peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Quantité
         en stock</label>
 
     {% if form_errors(form.stockQuantity) %}
@@ -53,9 +53,9 @@
 </div>
 
 <div class="relative z-0 w-full mb-5 group">
-    {{ form_widget(form.size, {'attr': {'class': 'peer block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 focus:outline-none focus:ring-0 focus:border-blue-600'}}) }}
+    {{ form_widget(form.size, {'attr': {'class': 'peer block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 focus:outline-hidden focus:ring-0 focus:border-blue-600'}}) }}
     <label for="{{ form.size.vars.id }}"
-           class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Taille</label>
+           class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-left peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Taille</label>
 
     {% if form_errors(form.size) %}
         <div class="text-red-500 text-xs italic">
@@ -65,9 +65,9 @@
 </div>
 
 <div class="relative z-0 w-full mb-5 group">
-    {{ form_widget(form.category, {'attr': {'class': 'peer block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 focus:outline-none focus:ring-0 focus:border-blue-600'}}) }}
+    {{ form_widget(form.category, {'attr': {'class': 'peer block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 focus:outline-hidden focus:ring-0 focus:border-blue-600'}}) }}
     <label for="{{ form.category.vars.id }}"
-           class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Catégorie</label>
+           class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-left peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Catégorie</label>
 
     {% if form_errors(form.category) %}
         <div class="text-red-500 text-xs italic">

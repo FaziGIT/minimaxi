@@ -14,7 +14,7 @@
                     'attr': {
                         'class': 'mt-1 block w-full border ' ~
                         (form_errors(resetForm.plainPassword.first) ? 'border-red-500' : 'border-gray-300') ~
-                        ' rounded-xl shadow-sm p-2 focus:ring-green-500 focus:border-green-500'
+                        ' rounded-xl shadow-xs p-2 focus:ring-green-500 focus:border-green-500'
                     }
                 }) }}
                 {% if form_errors(resetForm.plainPassword.first) %}
@@ -31,7 +31,7 @@
                     'attr': {
                         'class': 'mt-1 block w-full border ' ~
                         (form_errors(resetForm.plainPassword.second) ? 'border-red-500' : 'border-gray-300') ~
-                        ' rounded-xl shadow-sm p-2 focus:ring-green-500 focus:border-green-500'
+                        ' rounded-xl shadow-xs p-2 focus:ring-green-500 focus:border-green-500'
                     }
                 }) }}
                 {% if form_errors(resetForm.plainPassword.second) %}
@@ -42,7 +42,7 @@
             </div>
 
             <button type="submit"
-                    class="w-full bg-green-600 text-white font-medium py-2 rounded-md shadow-sm hover:bg-green-700">
+                    class="w-full bg-green-600 text-white font-medium py-2 rounded-md shadow-xs hover:bg-green-700">
                 Réinitialiser le mot de passe
             </button>
             {{ form_end(resetForm) }}
