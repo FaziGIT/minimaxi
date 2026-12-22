@@ -25,7 +25,7 @@ class ProductRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('p')
             ->select('p.id, p.name,p.price, MIN(img.url) as imageProducts')
             ->leftJoin('p.imageProducts', 'img')
-            ->orderBy('p.createdAt', 'DESC')
+            ->orderBy('p.createdAt', \SortDirection::Descending)
             ->setMaxResults($limit)
             ->groupBy('p.id')
             ->getQuery()
@@ -43,7 +43,7 @@ class ProductRepository extends ServiceEntityRepository
             ->leftJoin('p.imageProducts', 'img')
             ->select('p.id, p.name, p.price, MIN(img.url) AS firstImage, AVG(r.rating) AS avgRating')
             ->groupBy('p.id')
-            ->orderBy('avgRating', 'DESC')
+            ->orderBy('avgRating', \SortDirection::Descending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getArrayResult();

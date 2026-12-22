@@ -1,4 +1,4 @@
-const Encore = require('@symfony/webpack-encore');
+import Encore from '@symfony/webpack-encore';
 
 // Manually configure the runtime environment if not already configured yet by the "encore" command.
 // It's useful when you use tools that rely on webpack.config.js file.
@@ -53,9 +53,13 @@ Encore
     // })
 
     // enables and configure @babel/preset-env polyfills
-    .configureBabelPresetEnv((config) => {
-        config.useBuiltIns = 'usage';
-        config.corejs = '3.38';
+    // Babel 8 removed useBuiltIns/corejs from preset-env: inject core-js polyfills on usage instead
+    .configureBabel((config) => {
+        config.plugins.push(['babel-plugin-polyfill-corejs3', { method: 'usage-global', version: '3.52' }]);
+    })
+    // CSS minification is no longer enabled by default since Encore 7
+    .configureCssMinimizerPlugin((options, MinimizerPlugin) => {
+        options.minify = MinimizerPlugin.lightningCssMinify;
     })
 
     // enables Sass/SCSS support
@@ -76,4 +80,4 @@ Encore
     //.autoProvidejQuery()
 ;
 
-module.exports = Encore.getWebpackConfig();
+export default await Encore.getWebpackConfig();

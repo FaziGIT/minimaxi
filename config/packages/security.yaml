@@ -45,8 +45,9 @@ security:
   access_control:
     - { path: ^/admin, roles: ROLE_ADMIN }
     - { path: ^/cart, roles: IS_AUTHENTICATED_FULLY }
-    - { path: ^/wishlist, roles: PUBLIC_ACCESS, allow_if: "not is_granted('ROLE_ADMIN')" }
-    - { path: ^/cart, roles: PUBLIC_ACCESS, allow_if: "not is_granted('ROLE_ADMIN')" }
+    # Admins have no wishlist. allow_if alone: combined with "roles: PUBLIC_ACCESS",
+    # PUBLIC_ACCESS granted access by itself and the expression was ignored
+    - { path: ^/wishlist, allow_if: "not is_granted('ROLE_ADMIN')" }
   # - { path: ^/profile, roles: ROLE_USER }
 
 when@test:

@@ -26,21 +26,21 @@ class ChangePasswordFormType extends AbstractType
                 ],
                 'first_options' => [
                     'constraints' => [
-                        new NotBlank([
-                            'message' => 'Veuillez entrer un mot de passe',
-                        ]),
-                        new Length([
-                            'min' => 12,
-                            'minMessage' => 'Le mot de passe doit contenir au moins {{ limit }} caractères',
+                        new NotBlank(
+                            message: 'Veuillez entrer un mot de passe',
+                        ),
+                        new Length(
+                            min: 12,
+                            minMessage: 'Le mot de passe doit contenir au moins {{ limit }} caractères',
                             // max length allowed by Symfony for security reasons
-                            'max' => 4096,
-                        ]),
-                        new PasswordStrength([
-                            'message' => 'Le mot de passe est trop faible. Veuillez utiliser un mot de passe plus fort.',
-                        ]),
-                        new NotCompromisedPassword([
-                            'message' => 'Ce mot de passe a été compromis lors d\'une violation de données, veuillez en choisir un autre.',
-                        ])
+                            max: 4096,
+                        ),
+                        new PasswordStrength(
+                            message: 'Le mot de passe est trop faible. Veuillez utiliser un mot de passe plus fort.',
+                        ),
+                        new NotCompromisedPassword(
+                            message: 'Ce mot de passe a été compromis lors d\'une violation de données, veuillez en choisir un autre.',
+                        )
                     ],
                     'label' => 'Nouveau mot de passe',
                 ],

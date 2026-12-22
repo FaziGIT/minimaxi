@@ -29,14 +29,14 @@
                         <div>
                             <label for="email" class="block text-sm font-medium text-gray-700">Adresse email *</label>
                             <input type="email" value="{{ last_username }}" name="_username" id="username"
-                                   class="mt-1 block w-full border border-gray-300 rounded-xl shadow-sm p-2 focus:ring-green-500 focus:border-green-500"
+                                   class="mt-1 block w-full border border-gray-300 rounded-xl shadow-xs p-2 focus:ring-green-500 focus:border-green-500"
                                    autocomplete="email" required autofocus>
                         </div>
 
                         <div>
                             <label for="password" class="block text-sm font-medium text-gray-700">Mot de passe *</label>
                             <input type="password" name="_password" id="password"
-                                   class="mt-1 block w-full border border-gray-300 rounded-xl shadow-sm p-2 focus:ring-green-500 focus:border-green-500"
+                                   class="mt-1 block w-full border border-gray-300 rounded-xl shadow-xs p-2 focus:ring-green-500 focus:border-green-500"
                                    autocomplete="current-password" required>
                         </div>
 
@@ -46,14 +46,14 @@
 
                         <div class="flex items-center">
                             <input id="_remember_me" name="_remember_me" type="checkbox"
-                                   class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
+                                   class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded-sm">
                             <label for="_remember_me" class="ml-2 block text-sm text-gray-600">
                                 Se souvenir de moi
                             </label>
                         </div>
 
                         <button type="submit"
-                                class="w-full bg-green-600 text-white font-medium py-2 rounded-md shadow-sm hover:bg-green-700">
+                                class="w-full bg-green-600 text-white font-medium py-2 rounded-md shadow-xs hover:bg-green-700">
                             Se connecter
                         </button>
                     </form>
@@ -66,7 +66,7 @@
 
                     <div class="mt-4 flex justify-center space-x-4">
                         <a href="{{ path('connect_google') }}"
-                           class="flex items-center px-4 py-2 border rounded-md shadow-sm text-gray-700 font-medium hover:bg-gray-50">
+                           class="flex items-center px-4 py-2 border rounded-md shadow-xs text-gray-700 font-medium hover:bg-gray-50">
                             <img src="https://img.icons8.com/color/24/google-logo.png" alt="Google Logo" class="mr-2">
                             Se connecter avec Google
                         </a>

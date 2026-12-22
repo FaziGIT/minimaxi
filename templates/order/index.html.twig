@@ -4,7 +4,7 @@
 
 {% block body %}
     <section class="py-8 antialiased md:py-16">
-        <div class="mx-auto max-w-screen-xl px-4 2xl:px-0">
+        <div class="mx-auto max-w-(--breakpoint-xl) px-4 2xl:px-0">
             <h2 class="text-xl font-semibold text-gray-900  sm:text-2xl">Votre panier</h2>
 
             <div class="mt-6 sm:mt-8 md:gap-6 lg:flex lg:items-start xl:gap-8">
@@ -35,7 +35,7 @@
 
                                 {% set firstImage = item.product.imageProducts|first %}
 
-                                <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm   md:p-6">
+                                <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-xs   md:p-6">
                                     <div class="space-y-4 md:flex md:items-center md:justify-between md:gap-6 md:space-y-0">
                                         <a href="#" class="w-20 shrink-0 md:order-1">
                                             <img class="h-20 w-20 object-cover"
@@ -52,7 +52,7 @@
                                                       action="{{ path('app_order_update_item', {id: item.id}) }}">
                                                     <input type="hidden" name="action" value="decrease">
                                                     <button type="submit"
-                                                            class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gray-300 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-100 ">
+                                                            class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gray-300 bg-gray-100 hover:bg-gray-200 focus:outline-hidden focus:ring-2 focus:ring-gray-100 ">
                                                         <svg class="h-2.5 w-2.5 text-gray-900 " aria-hidden="true"
                                                              xmlns="http://www.w3.org/2000/svg" fill="none"
                                                              viewBox="0 0 18 2">
@@ -63,13 +63,13 @@
                                                 </form>
 
                                                 <input type="text" id="counter-input-5" data-input-counter
-                                                       class="w-10 shrink-0 border-0 bg-transparent text-center text-sm font-medium text-gray-900 focus:outline-none focus:ring-0 "
+                                                       class="w-10 shrink-0 border-0 bg-transparent text-center text-sm font-medium text-gray-900 focus:outline-hidden focus:ring-0 "
                                                        placeholder="" value="{{ item.quantity }}" required/>
                                                 <form method="POST"
                                                       action="{{ path('app_order_update_item', {id: item.id}) }}">
                                                     <input type="hidden" name="action" value="increase">
                                                     <button type="submit"
-                                                            class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gray-300 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-100 ">
+                                                            class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gray-300 bg-gray-100 hover:bg-gray-200 focus:outline-hidden focus:ring-2 focus:ring-gray-100 ">
                                                         <svg class="h-2.5 w-2.5 text-gray-900 " aria-hidden="true"
                                                              xmlns="http://www.w3.org/2000/svg" fill="none"
                                                              viewBox="0 0 18 18">
@@ -116,7 +116,7 @@
                 </div>
 
                 <div class="mx-auto mt-6 max-w-4xl flex-1 space-y-6 lg:mt-0 lg:w-full">
-                    <div class="space-y-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm  sm:p-6">
+                    <div class="space-y-4 rounded-lg border border-gray-200 bg-white p-4 shadow-xs  sm:p-6">
                         <p class="text-xl font-semibold text-gray-900 ">Résumé de la commande</p>
 
                         {% if cart is not null %}
@@ -152,7 +152,7 @@
                         </div>
 
                         <a href="{{ cart is not null ? path('app_order_validate') : 'javascript:void(0)' }}"
-                           class="flex w-full items-center justify-center rounded-lg bg-primary-700 px-5 py-2.5 text-sm font-medium bg-black text-white hover:bg-gray-700  focus:outline-none {{ cart is not null ? '' : 'cursor-not-allowed' }}">Passer
+                           class="flex w-full items-center justify-center rounded-lg bg-primary-700 px-5 py-2.5 text-sm font-medium bg-black text-white hover:bg-gray-700  focus:outline-hidden {{ cart is not null ? '' : 'cursor-not-allowed' }}">Passer
                             à la caisse</a>
 
                         <div class="flex items-center justify-center gap-2">
@@ -173,7 +173,7 @@
                         {% set errorMessages = app.flashes('errorDiscountCode') %}
                         {% set hasError = errorMessages|length > 0 %}
 
-                        <div class="space-y-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+                        <div class="space-y-4 rounded-lg border border-gray-200 bg-white p-4 shadow-xs sm:p-6">
                             <form class="space-y-4" method="POST" action="{{ path('app_order_apply_discount') }}">
                                 <div>
                                     <label for="voucher" class="mb-2 block text-sm font-medium text-gray-900">
@@ -214,7 +214,7 @@
                                 </div>
 
                                 <button type="submit"
-                                        class="flex w-full items-center justify-center rounded-lg bg-primary-700 px-5 py-2.5 text-sm font-medium bg-black text-white hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-primary-300">
+                                        class="flex w-full items-center justify-center rounded-lg bg-primary-700 px-5 py-2.5 text-sm font-medium bg-black text-white hover:bg-gray-700 focus:outline-hidden focus:ring-4 focus:ring-primary-300">
                                     Appliquer le code
                                 </button>
                             </form>

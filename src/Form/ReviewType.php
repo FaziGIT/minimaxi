@@ -22,7 +22,7 @@ class ReviewType extends AbstractType
                 'label' => false,
                 'attr' => [
                     'placeholder' => 'Écrire un commentaire',
-                    'class' => 'px-0 w-full text-sm text-gray-900 border-0 focus:ring-0 focus:outline-none'
+                    'class' => 'px-0 w-full text-sm text-gray-900 border-0 focus:ring-0 focus:outline-hidden'
                 ],
             ])
             ->add('rating', IntegerType::class, [
