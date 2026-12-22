@@ -20,5 +20,10 @@ services:
       - host.docker.internal:host-gateway
     tty: true
 
+  postgres:
+    ports:
+      # Expose PostgreSQL on the host (e.g. for a GUI client); set POSTGRES_HOST_PORT if 5432 is taken
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+
 ###> symfony/mercure-bundle ###
 ###< symfony/mercure-bundle ###
