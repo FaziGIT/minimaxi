@@ -23,17 +23,17 @@ class RegistrationFormType extends AbstractType
             ->add('address', TextType::class, [
                 'mapped' => false,
                 'constraints' => [
-                    new NotBlank([
-                        'message' => 'Veuillez entrer votre adresse de livraison',
-                    ]),
+                    new NotBlank(
+                        message: 'Veuillez entrer votre adresse de livraison',
+                    ),
                 ],
             ])
             ->add('agreeTerms', CheckboxType::class, [
                 'mapped' => false,
                 'constraints' => [
-                    new IsTrue([
-                        'message' => 'Vous devez accepter nos conditions d\'utilisation.',
-                    ]),
+                    new IsTrue(
+                        message: 'Vous devez accepter nos conditions d\'utilisation.',
+                    ),
                 ],
             ])
             ->add('plainPassword', PasswordType::class, [
@@ -42,26 +42,26 @@ class RegistrationFormType extends AbstractType
                 'mapped' => false,
                 'attr' => ['autocomplete' => 'new-password'],
                 'constraints' => [
-                    new NotBlank([
-                        'message' => 'Veuillez entrer un mot de passe',
-                    ]),
-                    new Length([
-                        'min' => 6,
-                        'minMessage' => 'Votre mot de passe doit contenir au moins {{ limit }} caractères',
+                    new NotBlank(
+                        message: 'Veuillez entrer un mot de passe',
+                    ),
+                    new Length(
+                        min: 6,
+                        minMessage: 'Votre mot de passe doit contenir au moins {{ limit }} caractères',
                         // max length allowed by Symfony for security reasons
-                        'max' => 4096,
-                    ]),
+                        max: 4096,
+                    ),
                     //regex -> to have at least one digit
-                    new Regex([
-                        'pattern' => '/\d+/i',
-                        'message' => 'Votre mot de passe doit contenir au moins un chiffre',
-                    ]),
+                    new Regex(
+                        pattern: '/\d+/i',
+                        message: 'Votre mot de passe doit contenir au moins un chiffre',
+                    ),
                     //regex -> to have at least one special char from the list
                     //note: list of special-char is [#?!@$%^&*-]. Adjust to suite your needs
-                    new Regex([
-                        'pattern' => '/[#?!@$%^&*-]+/i',
-                        'message' => 'Votre mot de passe doit contenir au moins un caractère spécial parmi #?!@$%^&*-',
-                    ]),
+                    new Regex(
+                        pattern: '/[#?!@$%^&*-]+/i',
+                        message: 'Votre mot de passe doit contenir au moins un caractère spécial parmi #?!@$%^&*-',
+                    ),
                 ],
             ]);
     }

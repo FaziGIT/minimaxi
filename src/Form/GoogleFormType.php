@@ -17,9 +17,9 @@ class GoogleFormType extends AbstractType
             ->add('address', TextType::class, [
                 'mapped' => false,
                 'constraints' => [
-                    new NotBlank([
-                        'message' => 'Veuillez entrer votre adresse de livraison',
-                    ]),
+                    new NotBlank(
+                        message: 'Veuillez entrer votre adresse de livraison',
+                    ),
                 ],
             ]);
     }

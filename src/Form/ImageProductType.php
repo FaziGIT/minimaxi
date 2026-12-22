@@ -33,15 +33,15 @@ class ImageProductType extends AbstractType
                     'class' => 'mb-2 w-[100px]'
                 ],
                 'constraints' => [
-                    new Image([
-                        'maxSize' => '5M',
-                        'mimeTypes' => [
+                    new Image(
+                        maxSize: '5M',
+                        mimeTypes: [
                             'image/jpeg',
                             'image/png',
                             'image/gif',
                         ],
-                        'mimeTypesMessage' => 'Veuillez télécharger une image valide (jpeg, png, gif)',
-                    ])
+                        mimeTypesMessage: 'Veuillez télécharger une image valide (jpeg, png, gif)',
+                    )
                 ]
             ]);
 

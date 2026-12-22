@@ -32,7 +32,7 @@ class OrderRepository extends ServiceEntityRepository
             ->leftJoin('o.orderItems', 'oi')
             ->leftJoin('oi.product', 'p')
             ->setParameter('user', $user)
-            ->orderBy('o.createdAt', 'DESC')
+            ->orderBy('o.createdAt', \SortDirection::Descending)
             ->getQuery()
             ->getResult();
     }
@@ -52,7 +52,7 @@ class OrderRepository extends ServiceEntityRepository
             ->leftJoin('oi.product', 'p')
             ->where('o.client = :user')
             ->setParameter('user', $user)
-            ->orderBy('o.createdAt', 'DESC')
+            ->orderBy('o.createdAt', \SortDirection::Descending)
             ->setFirstResult(($page - 1) * $limit)
             ->setMaxResults($limit);
         if (is_array($statuses)) {

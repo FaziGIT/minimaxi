@@ -3,6 +3,7 @@
 namespace App\Tests\Unit;
 
 use App\Service\ProductImageUrlResolver;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Asset\Packages;
 use Symfony\Component\Asset\PathPackage;
@@ -10,9 +11,7 @@ use Symfony\Component\Asset\VersionStrategy\EmptyVersionStrategy;
 
 class ProductImageUrlResolverTest extends TestCase
 {
-    /**
-     * @dataProvider provideImages
-     */
+    #[DataProvider('provideImages')]
     public function testResolve(?string $image, string $expected): void
     {
         $resolver = new ProductImageUrlResolver(

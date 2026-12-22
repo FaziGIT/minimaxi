@@ -24,7 +24,7 @@ class DiscountCodeRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('d')
             ->where('d.validUntil > :today')
             ->setParameter('today', new \DateTime())
-            ->orderBy('d.validUntil', 'ASC')
+            ->orderBy('d.validUntil', \SortDirection::Ascending)
             ->setMaxResults(3)
             ->getQuery()
             ->getResult();

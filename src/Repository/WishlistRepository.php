@@ -33,7 +33,7 @@ class WishlistRepository extends ServiceEntityRepository
             ->addSelect('p', 'img')
             ->where('w.client = :client')
             ->setParameter('client', $client)
-            ->orderBy('p.name', 'ASC')
+            ->orderBy('p.name', \SortDirection::Ascending)
             ->setFirstResult($offset)
             ->setMaxResults($limit);
 
